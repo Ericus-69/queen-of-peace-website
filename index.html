@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen of Peace Preparatory / JHS | Sunyani, Ghana</title>
+    <style>
+        /* CSS RESET & BRAND VARIABLES */
+        :root {
+            --primary-grey: #2B2B2B;
+            --accent-brown: #8B5A2B;
+            --bg-light: #F4F5F7;
+            --text-dark: #1A1A1A;
+            --text-light: #FFFFFF;
+            --error-red: #d9534f;
+            --success-green: #2e7d32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ANNOUNCEMENT BANNER */
+        .announcement-banner {
+            background-color: var(--accent-brown);
+            color: var(--text-light);
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+       /* NAVIGATION & MOBILE MENU */
+header {
+    background-color: var(--primary-grey);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--text-light);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-brown);
+}
+
+/* Nav Menu Desktop */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--accent-brown);
+}
+
+/* Hamburger Icon Button */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-light);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* MOBILE RESPONSIVE STYLES */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex; /* Show icon on small screens */
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-grey);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 15px 0;
+        border-top: 1px solid #3d3d3d;
+    }
+
+    /* Active State when Menu is Toggled Open */
+    .nav-menu.active {
+        max-height: 350px; /* Expands menu smooth open */
+    }
+
+    /* Hamburger Animation to 'X' */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+        /* HERO SECTION */
+      .hero {
+    background: linear-gradient(rgba(43, 43, 43, 0.75), rgba(43, 43, 43, 0.75)), 
+                url('assets/QOP_1.jpg'); /* Uses QOP_1.jpg as main banner */
+    background-size: cover;
+    background-position: center;
+    color: var(--text-light);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent-brown);
+            color: var(--text-light);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #6d4621;
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            background-color: var(--primary-grey);
+            color: var(--text-light);
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--accent-brown);
+        }
+
+        .stat-item p {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SECTION TITLES */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-grey);
+            margin-bottom: 30px;
+        }
+
+        /* PROGRAM HIGHLIGHTS */
+        .programs {
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-brown);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-grey);
+        }
+
+        /* ANNOUNCEMENTS & EVENTS SECTION */
+        .events-section {
+            background-color: #ffffff;
+            padding: 60px 5%;
+            border-top: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .events-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-light);
+            color: var(--primary-grey);
+            border: 1px solid #ccc;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent-brown);
+            color: white;
+            border-color: var(--accent-brown);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .event-date {
+            background-color: var(--primary-grey);
+            color: white;
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 6px;
+            min-width: 75px;
+        }
+
+        .event-date .day {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-brown);
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-info h4 {
+            font-size: 1.15rem;
+            color: var(--primary-grey);
+            margin-bottom: 6px;
+        }
+
+        .event-info .badge {
+            display: inline-block;
+            background-color: #e2d1c3;
+            color: var(--accent-brown);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .event-info p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-section {
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* ADMISSIONS FORM SECTION */
+        .admissions-section {
+            background-color: #ffffff;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .admissions-section h2 {
+            color: var(--primary-grey);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .admissions-section p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary-grey);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-brown);
+        }
+
+        .form-group .error-message {
+            color: var(--error-red);
+            font-size: 0.85rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .success-banner {
+            display: none;
+            background-color: #e8f5e9;
+            color: var(--success-green);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #a5d6a7;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* CONTACT & MAP SECTION */
+.contact-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.contact-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e0e0e0;
+}
+
+.contact-card h3 {
+    color: var(--primary-grey);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-brown);
+    padding-bottom: 8px;
+}
+
+.contact-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.contact-icon {
+    font-size: 1.3rem;
+    color: var(--accent-brown);
+    min-width: 25px;
+}
+
+.contact-details h4 {
+    font-size: 1rem;
+    color: var(--primary-grey);
+    margin-bottom: 3px;
+}
+
+.contact-details p, 
+.contact-details a {
+    color: #555;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    color: var(--accent-brown);
+}
+
+.contact-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn-secondary {
+    background-color: var(--primary-grey);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #444;
+}
+
+/* Map Container */
+.map-container {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e0e0e0;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACADEMICS & DEPARTMENTS SECTION */
+.academics-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fdfdfd;
+}
+
+/* Department Nav Tabs */
+.dept-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background-color: #eef1f4;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    color: var(--primary-grey);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background-color: #e2e7ec;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-grey);
+    color: #ffffff;
+    border-color: var(--accent-brown);
+}
+
+/* Department Content Card */
+.dept-content-panel {
+    display: none; /* Hidden by default; active panel shown via JS */
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.dept-content-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dept-header {
+    border-bottom: 2px solid var(--accent-brown);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+.dept-header h3 {
+    color: var(--primary-grey);
+    font-size: 1.6rem;
+}
+
+.dept-header p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* Department Details Grid */
+.dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.dept-card-box {
+    background-color: #f9fbfd;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-brown);
+}
+
+.dept-card-box h4 {
+    color: var(--primary-grey);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dept-card-box ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.dept-card-box ul li {
+    padding: 6px 0;
+    color: #555;
+    font-size: 0.92rem;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.dept-card-box ul li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    .dept-content-panel {
+        padding: 20px;
+    }
+}
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary-grey);
+            color: var(--text-light);
+            padding: 40px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-brown);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        /* FAQ SECTION */
+.faq-section {
+    padding: 60px 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.faq-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.3s;
+}
+
+.faq-item.active {
+    border-color: var(--accent-brown);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 25px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-grey);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.faq-question:hover {
+    background-color: #f9f9f9;
+}
+
+/* FAQ Icon Base Style */
+.faq-icon {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-brown);
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+    user-select: none;
+}
+
+/* Rotate + into x when item is active */
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: #e74c3c; /* Optional: Changes color to soft red on open */
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg); /* Turns the '+' into an 'x' */
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-out, padding 0.35s ease;
+    padding: 0 25px;
+    background-color: #ffffff;
+}
+
+.faq-item.active .faq-answer {
+    padding: 0 25px 20px 25px;
+}
+
+.faq-answer p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+    </style>
+</head>
+<body>
+
+    <div class="announcement-banner">
+        📢 Enroll your child to be creative & innovative! Admissions open for Creche through JHS.
+    </div>
+
+    <header>
+    <a href="#" class="logo">Queen of Peace <span>Prep / JHS</span></a>
+    
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <nav>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#academics">Academics</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section class="hero" id="home">
+        <h1>Welcome to Queen of Peace Preparatory</h1>
+        <p>A leading private school in Sunyani, Bono Region. Inspiring excellence, innovation, and strong moral character since 2001.</p>
+        <a href="#admissions" class="btn">Enroll Your Child Today</a>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item">
+            <h3>2001</h3>
+            <p>Year Established</p>
+        </div>
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Students Enrolled</p>
+        </div>
+        <div class="stat-item">
+            <h3>70</h3>
+            <p>Dedicated Teachers</p>
+        </div>
+        <div class="stat-item">
+            <h3>85%</h3>
+            <p>Academic Pass Rate</p>
+        </div>
+    </section>
+
+    <section class="programs" id="programs">
+        <h2 class="section-title">Our Curriculum & Special Programs</h2>
+        <div class="features">
+            <div class="card">
+                <h3>GES Curriculum</h3>
+                <p>Full Ghana Education Service aligned curriculum covering Creche, Kindergarten, Primary, and JHS.</p>
+            </div>
+            <div class="card">
+                <h3>UCMAS Program</h3>
+                <p>Enhancing brain development, concentration, and mental math capabilities in young learners.</p>
+            </div>
+            <div class="card">
+                <h3>Robotics & Tech</h3>
+                <p>Hands-on STEM and robotics education fostering problem-solving skills for future innovations.</p>
+            </div>
+            <div class="card">
+                <h3>Entrepreneurship</h3>
+                <p>Empowering students early with leadership, creative thinking, and business management basics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-section" id="events">
+        <div class="events-container">
+            <h2 class="section-title">Upcoming Events & Announcements</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All News</button>
+                <button class="filter-btn" data-filter="academic">Academic</button>
+                <button class="filter-btn" data-filter="stem">STEM & Tech</button>
+                <button class="filter-btn" data-filter="culture">Sports & Culture</button>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                
+                <div class="event-card" data-category="academic">
+                    <div class="event-date">
+                        <div class="day">15</div>
+                        <div class="month">SEP</div>
+                    </div>
+                    <div class="event-info">
+                        <span class="badge">Academic</span>
+                        <h4>Resumption for New Academic Term</h4>
+                        <p>All Creche, KG, Primary, and JHS students resume for official classes.</p>
+                    </div>
+                </div>
+
+                <div class="event-card" data-category="stem">
+                    <div class="event-date">
+                        <div class="day">28</div>
+                        <div class="month">SEP</div>
+                    </div>
+                    <div class="event-info">
+                        <span class="badge">STEM & Tech</span>
+                        <h4>Annual Robotics & Innovation Showcase</h4>
+                        <p>Students present their robotics projects and STEM solutions in Sunyani.</p>
+                    </div>
+                </div>
+
+                <div class="event-card" data-category="academic">
+                    <div class="event-date">
+                        <div class="day">10</div>
+                        <div class="month">OCT</div>
+                    </div>
+                    <div class="event-info">
+                        <span class="badge">Academic</span>
+                        <h4>UCMAS Abacus Competition Day</h4>
+                        <p>Inter-class mental arithmetic challenge showcasing speed and accuracy.</p>
+                    </div>
+                </div>
+
+                <div class="event-card" data-category="culture">
+                    <div class="event-date">
+                        <div class="day">05</div>
+                        <div class="month">NOV</div>
+                    </div>
+                    <div class="event-info">
+                        <span class="badge">Sports & Culture</span>
+                        <h4>Inter-House Sports & Culture Day</h4>
+                        <p>A fun-filled day of athletic events, traditional drumming, and games.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<!-- Photo Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Campus Life & Gallery</h2>
+        <div class="gallery-grid">
+            <img src="assets/QOP_1.jpg" alt="Queen of Peace Campus 1">
+            <img src="assets/QOP_2.jpg" alt="Queen of Peace Campus 2">
+            <img src="assets/QOP_3.jpg" alt="Queen of Peace Campus 3">
+            <img src="assets/QOP_4.jpg" alt="Queen of Peace Campus 4">
+        </div>
+    </section>
+
+    <section class="academics-section" id="academics">
+    <h2 class="section-title">Academic Departments & Programs</h2>
+    <p style="text-align: center; color: #666; max-width: 700px; margin: 0 auto;">
+        Discover our tailored educational pathways designed to nurture early development, build critical thinking, and foster academic excellence.
+    </p>
+
+    <div class="dept-tabs">
+        <button class="tab-btn active" data-tab="creche">Crèche & Nursery</button>
+        <button class="tab-btn" data-tab="kg">Kindergarten (KG)</button>
+        <button class="tab-btn" data-tab="primary">Primary School</button>
+        <button class="tab-btn" data-tab="jhs">Junior High School (JHS)</button>
+    </div>
+
+    <div class="dept-content-panel active" id="creche">
+        <div class="dept-header">
+            <h3>Crèche & Nursery (Ages 1 – 3)</h3>
+            <p>A safe, warm, and stimulating environment focusing on early childhood care, sensory development, and social interaction.</p>
+        </div>
+        <div class="dept-grid">
+            <div class="dept-card-box">
+                <h4>📚 Core Focus Areas</h4>
+                <ul>
+                    <li>Early Language & Vocabulary</li>
+                    <li>Sensory & Motor Skill Development</li>
+                    <li>Basic Numbers & Colors Recognition</li>
+                    <li>Socialization & Group Play</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🏫 Key Facilities & Care</h4>
+                <ul>
+                    <li>Spacious & Air-conditioned Nursery Rooms</li>
+                    <li>Dedicated & Trained Caregivers</li>
+                    <li>Child-Safe Indoor Play Area</li>
+                    <li>Regular Hygiene & Rest Schedules</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🎨 Co-Curriculars</h4>
+                <ul>
+                    <li>Rhymes & Music Time</li>
+                    <li>Coloring & Creative Arts</li>
+                    <li>Storytelling & Puppet Shows</li>
+                    <li>Outdoor Sandbox & Play</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="dept-content-panel" id="kg">
+        <div class="dept-header">
+            <h3>Kindergarten (KG 1 & KG 2)</h3>
+            <p>Building foundational literacy, numeracy, and discovery learning to prepare young minds for formal schooling.</p>
+        </div>
+        <div class="dept-grid">
+            <div class="dept-card-box">
+                <h4>📚 Core Subjects</h4>
+                <ul>
+                    <li>Phonics & Early Reading</li>
+                    <li>Numeracy & Basic Arithmetic</li>
+                    <li>Our World, Our People (OWOP)</li>
+                    <li>Creative Arts & Handwriting</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🏫 Facilities & Features</h4>
+                <ul>
+                    <li>Interactive Learning Media Corner</li>
+                    <li>UCMAS Abacus Introductory Kits</li>
+                    <li>Bright Classroom Activity Stations</li>
+                    <li>Secure Playground Equipment</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🎨 Enrichment Programs</h4>
+                <ul>
+                    <li>UCMAS Mental Arithmetic</li>
+                    <li>Kids STEM Explorers Club</li>
+                    <li>French Language Introduction</li>
+                    <li>Cultural & Drama Presentations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="dept-content-panel" id="primary">
+        <div class="dept-header">
+            <h3>Primary School (Basic 1 – 6)</h3>
+            <p>Empowering pupils with comprehensive GES curriculum standards, logical reasoning, ICT skills, and character building.</p>
+        </div>
+        <div class="dept-grid">
+            <div class="dept-card-box">
+                <h4>📚 Key Subjects</h4>
+                <ul>
+                    <li>English Language & Literature</li>
+                    <li>Mathematics & Science</li>
+                    <li>Computing & ICT</li>
+                    <li>Social Studies & Religious Studies</li>
+                    <li>Ghanaian Language & French</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🏫 Dedicated Facilities</h4>
+                <ul>
+                    <li>Fully Equipped Computer Lab</li>
+                    <li>School Reference Library</li>
+                    <li>Science Experiment Demonstration Corner</li>
+                    <li>Spacious Sports Field</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🎨 Clubs & Activities</h4>
+                <ul>
+                    <li>UCMAS Abacus Advanced Level</li>
+                    <li>Lego & Basic Robotics Club</li>
+                    <li>Cadet Corps & Guidance Club</li>
+                    <li>Football & Athletics Teams</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="dept-content-panel" id="jhs">
+        <div class="dept-header">
+            <h3>Junior High School (JHS 1 – 3)</h3>
+            <p>Rigorous preparation for BECE excellence, leadership training, practical STEM education, and career orientation.</p>
+        </div>
+        <div class="dept-grid">
+            <div class="dept-card-box">
+                <h4>📚 BECE Curriculum Subjects</h4>
+                <ul>
+                    <li>Mathematics & Integrated Science</li>
+                    <li>English Language & Social Studies</li>
+                    <li>Computing / ICT</li>
+                    <li>Career Technology & Creative Arts</li>
+                    <li>French & Ghanaian Language (Twi)</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🏫 Specialized Facilities</h4>
+                <ul>
+                    <li>Modern ICT & Coding Lab</li>
+                    <li>Science Practical Demonstration Lab</li>
+                    <li>BECE Examination Mock Center</li>
+                    <li>Resource Library & Study Hall</li>
+                </ul>
+            </div>
+            <div class="dept-card-box">
+                <h4>🎨 Leadership & Extra-Curriculars</h4>
+                <ul>
+                    <li>STEM & Robotics Coding Club</li>
+                    <li>School Prefectship & Leadership Council</li>
+                    <li>Debate, Quiz & Spelling Bee Team</li>
+                    <li>Cultural & Drama Troupes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 20px;">
+        Find quick answers to common questions asked by prospective parents and guardians.
+    </p>
+
+    <div class="faq-container">
+        
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What grade levels do you offer at Queen of Peace?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                <p>We provide comprehensive education from early childhood through basic school, including Crèche, Nursery, Kindergarten (KG 1 & 2), Primary (Basic 1–6), and Junior High School (JHS 1–3).</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What are the school operating hours?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                <p>Our regular academic hours run from <strong>7:30 AM to 3:30 PM</strong>, Monday through Friday. Extra-curricular activities, robotics, and UCMAS practice sessions take place after main classes.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What special programs are included in the curriculum?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                <p>Alongside the standard Ghana Education Service (GES) curriculum, we offer <strong>UCMAS (Mental Arithmetic)</strong>, <strong>STEM & Robotics</strong>, Creative Arts, and Leadership & Entrepreneurship training.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>How can I register my child for admission?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                <p>You can fill out the online <a href="#admissions" style="color: var(--accent-brown); font-weight: 600;">Admissions Application Form</a> on this website or visit our school administration office at New Dormaa-Asuakwaa, Sunyani.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Do you offer school bus transport services?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, we provide safe and reliable bus transportation covering various routes across Sunyani. Transport details can be arranged during the admission process.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <section class="admissions-section" id="admissions">
+        <h2>Admissions Application</h2>
+        <p class="subtitle">Secure your child's space at Queen of Peace Preparatory / JHS.</p>
+        
+        <div class="success-banner" id="successBanner">
+            🎉 Application submitted successfully! Our Sunyani office will review your details and contact you.
+        </div>
+
+        <form id="admissionForm" novalidate>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="studentName">Student Full Name *</label>
+                    <input type="text" id="studentName" placeholder="e.g. Ama Mensah" required>
+                    <span class="error-message" id="studentNameError">Please enter the student's name.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="gradeLevel">Applying Level *</label>
+                    <select id="gradeLevel" required>
+                        <option value="">-- Select Level --</option>
+                        <option value="creche">Creche</option>
+                        <option value="kindergarten">Kindergarten (KG)</option>
+                        <option value="primary">Primary School</option>
+                        <option value="jhs">Junior High School (JHS)</option>
+                    </select>
+                    <span class="error-message" id="gradeError">Please select an academic level.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentName">Parent / Guardian Name *</label>
+                    <input type="text" id="parentName" placeholder="e.g. Kwame Mensah" required>
+                    <span class="error-message" id="parentNameError">Please enter parent/guardian name.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="e.g. parent@gmail.com" required>
+                    <span class="error-message" id="emailError">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="e.g. 0208262367" required>
+                    <span class="error-message" id="phoneError">Please enter a valid phone number.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="entryYear">Academic Entry Year *</label>
+                    <select id="entryYear" required>
+                        <option value="2026">2026 Academic Year</option>
+                        <option value="2027">2027 Academic Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="message">Additional Questions / Notes (Optional)</label>
+                    <textarea id="message" rows="3" placeholder="Inquire about school bus service, special care, fees..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Submit Admission Request</button>
+        </form>
+    </section>
+
+<section class="contact-section" id="contact">
+    <h2 class="section-title">Visit & Contact Us</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 20px;">
+        We welcome parents and guardians to visit our campus at New Dormaa-Asuakwaa, Sunyani.
+    </p>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>School Office & Inquiries</h3>
+            
+            <ul class="contact-info-list">
+                <li class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div class="contact-details">
+                        <h4>Physical Address</h4>
+                        <p>Queen of Peace Prep / JHS<br>New Dormaa-Asuakwaa, Sunyani, Bono Region, Ghana</p>
+                    </div>
+                </li>
+
+                <li class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div class="contact-details">
+                        <h4>Phone Number</h4>
+                        <p><a href="tel:0208262367">020 826 2367</a></p>
+                    </div>
+                </li>
+
+                <li class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <div class="contact-details">
+                        <h4>Email Address</h4>
+                        <p><a href="mailto:ericamp2001@yahoo.com">ericamp2001@yahoo.com</a></p>
+                    </div>
+                </li>
+
+                <li class="contact-item">
+                    <span class="contact-icon">⏰</span>
+                    <div class="contact-details">
+                        <h4>Office Working Hours</h4>
+                        <p>Monday – Friday: 6 : 30 AM – 4:00 PM<br>Weekends & Holidays: Closed</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="contact-actions">
+                <a href="tel:0208262367" class="btn">Call Office</a>
+                <a href="https://maps.google.com/?q=Sunyani+Ghana" target="_blank" class="btn-secondary">Open Google Maps</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31637.38241031357!2d-2.3486111!3d7.3347222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfe353d26f777e55%3A0x86bb609b52a5edb!2sSunyani%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1710000000000!5m2!1sen!2sgh" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Queen of Peace School Location Map">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Queen of Peace Prep / JHS</h4>
+                <p>Private institution dedicated to nurturing innovative, creative, and academically excellent future leaders.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Location</h4>
+                <p>📍 New Dormaa-Asuakwaa</p>
+                <p>Sunyani, Bono Region, Ghana</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>📞 Phone: 0208262367</p>
+                <p>✉️ Email: ericamp2001@yahoo.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Social Connection</h4>
+                <a href="https://facebook.com" target="_blank">🌐 Facebook: Queen of Peace Prep/Jhs Sunyani</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Queen of Peace Preparatory / JHS, Sunyani. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
